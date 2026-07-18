@@ -1,16 +1,17 @@
 import React, { Children } from "react";
 import { createBrowserRouter } from "react-router-dom";
 
-import MainContainer from "./components/layout/MainContainer";
-import AuthContainer from "./components/layout/AuthContainer";
+import MainContainer from "./layout/MainContainer";
+import AuthContainer from "./layout/AuthContainer";
 
 import Login from "./pages/auth/LoginPage";
 import ForgotPassword from "./pages/auth/ForgotPasswordPage";
 import VerifyOtp from "./pages/auth/VerifyOtp";
+import ResetPassword from "./pages/auth/ResetPassword";
 import ChangePassword from "./pages/auth/ChangePassword";
 
 import Dashboard from "./pages/Dashboard";
-import ProductList from "./pages/ProductList";
+import ProductList from "./pages/ProductsList";
 import AddProduct from "./pages/AddProduct";
 import EditProduct from "./pages/EditProduct";
 import ProductDetails from "./pages/ProductDetails";
@@ -20,10 +21,10 @@ import NotFound from "./pages/NotFound";
 const router = createBrowserRouter([
     {
         path: "/",
-        Children:[
+        children:[
             {
                 element: <AuthContainer />,
-                Children:[
+                children:[
                     {
                         index:true,
                         element:<Login />,
@@ -37,6 +38,10 @@ const router = createBrowserRouter([
                         element:<VerifyOtp />,
                     },
                     {
+                        path:"reset-pssword",
+                        element:<ResetPassword />
+                    },
+                    {
                         path:"change-password",
                         element:<ChangePassword />,
                     }
@@ -44,7 +49,7 @@ const router = createBrowserRouter([
             },
             {
                 element: <MainContainer />,
-                Children:[
+                children:[
                     {
                         path:"dashboard",
                         element:<Dashboard />,
