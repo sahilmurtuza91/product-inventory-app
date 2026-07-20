@@ -10,6 +10,7 @@ import {
     styled,
     IconButton,
     InputAdornment,
+    useTheme
 } from "@mui/material";
 import MuiCard from "@mui/material/Card";
 import { useNavigate } from "react-router-dom";
@@ -28,9 +29,13 @@ const Card = styled(MuiCard)(({ theme }) => ({
     padding: theme.spacing(3.5),
     gap: theme.spacing(3),
     margin: "auto",
-    backgroundColor: "#f4f4f4",
-    boxShadow: "rgba(0, 0, 0, 0.24) 0px 3px 8px",
+    backgroundColor: theme.palette.background.paper,
+    border: theme.palette.mode === "dark" ? "1px solid #334155" : "1px solid #e2e8f0",
+    boxShadow: theme.palette.mode === "dark"
+        ? "0px 10px 25px rgba(0, 0, 0, 0.4)"
+        : "rgba(0, 0, 0, 0.08) 0px 3px 8px",
     borderRadius: "20px",
+    transition: "background-color 0.3s ease",
     [theme.breakpoints.up("sm")]: {
         maxWidth: "450px",
     },
@@ -53,6 +58,10 @@ const validationSchema = Yup.object({
 });
 
 export default function ResetPassword() {
+
+    const theme = useTheme();
+    const isDark = theme.palette.mode === "dark";
+
     const [showPassword, setShowPassword] = useState({
         main: false,
         confirm: false,
@@ -93,7 +102,7 @@ export default function ResetPassword() {
                             sx={{
                                 position: "absolute",
                                 left: 0,
-                                color: "#1d1d1d",
+                                color: theme.palette.text.primary,
                                 p: 0.5,
                             }}
                         >
@@ -106,7 +115,7 @@ export default function ResetPassword() {
                                 fontSize: "1.2rem",
                                 fontWeight: "bold",
                                 textAlign: "center",
-                                color: "#333",
+                                color: theme.palette.text.primary,
                             }}
                         >
                             Reset Password
@@ -130,7 +139,7 @@ export default function ResetPassword() {
                                     mb: 0.5,
                                     fontWeight: "600",
                                     fontSize: "0.85rem",
-                                    color: "#475569",
+                                    color: theme.palette.text.secondary,
                                 }}
                             >
                                 Password
@@ -171,7 +180,7 @@ export default function ResetPassword() {
                                     mb: 0.5,
                                     fontWeight: "600",
                                     fontSize: "0.85rem",
-                                    color: "#475569",
+                                    color: theme.palette.text.secondary,
                                 }}
                             >
                                 Confirm Password

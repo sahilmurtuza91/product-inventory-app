@@ -8,6 +8,7 @@ import {
     Stack,
     styled,
     IconButton,
+    useTheme,
 } from "@mui/material";
 import MuiCard from "@mui/material/Card";
 import { useNavigate } from "react-router-dom";
@@ -25,9 +26,13 @@ const Card = styled(MuiCard)(({ theme }) => ({
     padding: theme.spacing(3.5),
     gap: theme.spacing(3),
     margin: "auto",
-    backgroundColor: "#f4f4f4",
-    boxShadow: "rgba(0, 0, 0, 0.24) 0px 3px 8px",
+    backgroundColor: theme.palette.background.paper,
+    border: theme.palette.mode === "dark" ? "1px solid #334155" : "1px solid #e2e8f0",
+    boxShadow: theme.palette.mode === "dark"
+        ? "0px 10px 25px rgba(0, 0, 0, 0.4)"
+        : "rgba(0, 0, 0, 0.08) 0px 3px 8px",
     borderRadius: "20px",
+    transition: "background-color 0.3s ease",
     [theme.breakpoints.up("sm")]: {
         maxWidth: "450px",
     },
@@ -53,11 +58,14 @@ const validationSchema = Yup.object({
 function ForgotPasswordPage() {
     const navigate = useNavigate();
 
-    const { register, handleSubmit, formState: { errors} } = useForm({
+    const theme = useTheme();
+    const isDark = theme.palette.mode === "dark";
+
+    const { register, handleSubmit, formState: { errors } } = useForm({
         defaultValues: {
             email: "",
         },
-        mode:"onChange",
+        mode: "onChange",
         resolver: yupResolver(validationSchema),
     });
 
@@ -76,7 +84,7 @@ function ForgotPasswordPage() {
                             sx={{
                                 position: 'absolute',
                                 left: 0,
-                                color: '#1d1d1d',
+                                color: theme.palette.text.primary,
                                 p: 0.5
                             }}
                         >
@@ -91,7 +99,7 @@ function ForgotPasswordPage() {
                                 fontWeight: "bold",
                                 textAlign: "center",
                                 mb: 0.5,
-                                color: "#333",
+                                color: theme.palette.text.primary,
                             }}
                         >
                             Forgot Password
@@ -115,7 +123,7 @@ function ForgotPasswordPage() {
                                     mb: 0.5,
                                     fontWeight: "600",
                                     fontSize: "0.85rem",
-                                    color: "#475569",
+                                    color: theme.palette.text.secondary,
                                 }}
                             >
                                 Email Address
@@ -144,6 +152,14 @@ function ForgotPasswordPage() {
                                 textTransform: "none",
                                 mt: 1,
                                 backgroundColor: "#6366f1",
+                                color: "#ffffff",
+                                "&:hover": {
+                                    backgroundColor: "#4f46e5",
+                                },
+                                "&.Mui-disabled": {
+                                    backgroundColor: isDark ? "#334155" : "#cbd5e1",
+                                    color: isDark ? "#94a3b8" : "#ffffff",
+                                },
                             }}
                         >
                             Send

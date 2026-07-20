@@ -1,4 +1,4 @@
-import {useState, useRef, useEffect} from "react";
+import { useState, useRef, useEffect } from "react";
 import {
     Box,
     Button,
@@ -9,8 +9,10 @@ import {
     Stack,
     styled,
     IconButton,
+    useTheme
 } from "@mui/material";
 import MuiCard from "@mui/material/Card";
+import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import Input from "../../components/Input";
@@ -23,9 +25,13 @@ const Card = styled(MuiCard)(({ theme }) => ({
     padding: theme.spacing(3.5),
     gap: theme.spacing(3),
     margin: "auto",
-    backgroundColor: "#f4f4f4",
-    boxShadow: "rgba(0, 0, 0, 0.24) 0px 3px 8px",
+    backgroundColor: theme.palette.background.paper,
+    border: theme.palette.mode === "dark" ? "1px solid #334155" : "1px solid #e2e8f0",
+    boxShadow: theme.palette.mode === "dark"
+        ? "0px 10px 25px rgba(0, 0, 0, 0.4)"
+        : "rgba(0, 0, 0, 0.08) 0px 3px 8px",
     borderRadius: "20px",
+    transition: "background-color 0.3s ease",
     [theme.breakpoints.up("sm")]: {
         maxWidth: "450px",
     },
@@ -40,6 +46,10 @@ const SignInContainer = styled(Stack)(({ theme }) => ({
 
 export default function VerifyOtp() {
     const navigate = useNavigate();
+
+    const theme = useTheme();
+    const isDark = theme.palette.mode === "dark";
+
     const [countDown, setCountDown] = useState(59);
     const [otp, setOtp] = useState(new Array(4).fill(""));
     const [otpError, setOtpError] = useState("");
@@ -84,7 +94,7 @@ export default function VerifyOtp() {
         setOtp(new Array(4).fill(""));
         setOtpError("");
         setCountDown(59);
-        alert("A new OTP code has been sent to your email!");
+        toast.success("A new OTP code has been sent to your email!");
     };
 
     return (
@@ -107,7 +117,7 @@ export default function VerifyOtp() {
                             sx={{
                                 position: "absolute",
                                 left: 0,
-                                color: "#1d1d1d",
+                                color: theme.palette.text.primary,
                                 p: 0.5,
                             }}
                         >
@@ -120,7 +130,7 @@ export default function VerifyOtp() {
                                 fontSize: "1.2rem",
                                 fontWeight: "bold",
                                 textAlign: "center",
-                                color: "#333",
+                                color: theme.palette.text.primary,
                             }}
                         >
                             Verify OTP
@@ -143,7 +153,7 @@ export default function VerifyOtp() {
                                     mb: 1.5,
                                     fontWeight: "600",
                                     fontSize: "0.85rem",
-                                    color: "#475569",
+                                    color: theme.palette.text.secondary,
                                     textAlign: "center",
                                 }}
                             >
@@ -208,6 +218,14 @@ export default function VerifyOtp() {
                                     textTransform: "none",
                                     mt: 1,
                                     backgroundColor: "#6366f1",
+                                    color: "#ffffff",
+                                    "&:hover": {
+                                        backgroundColor: "#4f46e5",
+                                    },
+                                    "&.Mui-disabled": {
+                                        backgroundColor: isDark ? "#334155" : "#cbd5e1",
+                                        color: isDark ? "#94a3b8" : "#ffffff",
+                                    },
                                 }}
                             >
                                 Verify OTP

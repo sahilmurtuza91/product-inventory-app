@@ -11,6 +11,7 @@ import {
   styled,
   IconButton,
   InputAdornment,
+  useTheme
 } from "@mui/material";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 import MuiCard from "@mui/material/Card";
@@ -32,9 +33,13 @@ const Card = styled(MuiCard)(({ theme }) => ({
   padding: theme.spacing(3.5),
   gap: theme.spacing(3),
   margin: "auto",
-  backgroundColor: "#f4f4f4",
-  boxShadow: "rgba(0, 0, 0, 0.24) 0px 3px 8px",
+  backgroundColor: theme.palette.background.paper,
+  border: theme.palette.mode === "dark" ? "1px solid #334155" : "1px solid #e2e8f0",
+  boxShadow: theme.palette.mode === "dark" 
+    ? "0px 10px 25px rgba(0, 0, 0, 0.4)" 
+    : "rgba(0, 0, 0, 0.08) 0px 3px 8px",
   borderRadius: "20px",
+  transition: "background-color 0.3s ease",
   [theme.breakpoints.up("sm")]: {
     maxWidth: "450px",
   },
@@ -58,6 +63,9 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
   const dispatch = useDispatch();
+
+  const theme = useTheme();
+  const isDark = theme.palette.mode === "dark";
 
   const [checkLoginUser, { isLoading }] = useLoginUserMutation();
 
@@ -102,7 +110,7 @@ export default function Login() {
             fontWeight: "bold",
             textAlign: "center",
             mb: 0.5,
-            color: "#333",
+            color: theme.palette.text.primary,
           }}
         >
           Log in to product inventory app
@@ -125,7 +133,7 @@ export default function Login() {
                 mb: 0.5,
                 fontWeight: "600",
                 fontSize: "0.85rem",
-                color: "#475569",
+                color: theme.palette.text.secondary,
               }}
             >
               Username
@@ -148,7 +156,7 @@ export default function Login() {
                 mb: 0.5,
                 fontWeight: "600",
                 fontSize: "0.85rem",
-                color: "#475569",
+                color: theme.palette.text.secondary,
               }}
             >
               Password
@@ -194,6 +202,14 @@ export default function Login() {
               textTransform: "none",
               mt: 1,
               backgroundColor: "#6366f1",
+              color: "#ffffff",
+              "&:hover": {
+                backgroundColor: "#4f46e5",
+              },
+              "&.Mui-disabled": {
+                backgroundColor: isDark ? "#334155" : "#cbd5e1",
+                color: isDark ? "#94a3b8" : "#ffffff",
+              },
             }}
           >
             {isLoading ? "Signing In..." : "Sign in"}
@@ -209,7 +225,11 @@ export default function Login() {
               mt: 1,
               textDecoration: "none",
               fontSize: "0.825rem",
+              color: isDark ? "#818cf8" : "#6366f1",
               cursor: "pointer",
+              "&:hover": {
+                textDecoration: "underline",
+              },
             }}
           >
             Forgot your password?
