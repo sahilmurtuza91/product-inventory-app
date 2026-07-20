@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Box, Drawer, useMediaQuery, useTheme } from "@mui/material";
-import SideBar from "./SideBar";
+import SideBar from "./Sidebar";
 import TopBar from "./TopBar";
 import { Outlet } from "react-router-dom";
 
