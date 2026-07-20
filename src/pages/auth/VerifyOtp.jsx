@@ -130,7 +130,6 @@ export default function VerifyOtp() {
                     <Box
                         component="form"
                         onSubmit={handleVerifySubmit}
-                        noValidate
                         sx={{
                             display: "flex",
                             flexDirection: "column",

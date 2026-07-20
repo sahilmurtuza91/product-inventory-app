@@ -1,8 +1,9 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
-import { Box, Container, Paper, Typography, Avatar } from '@mui/material';
+import { Box, Container, Paper, Typography, useTheme } from '@mui/material';
 
 function AuthLayout() {
+  const theme = useTheme();
   return (
     <Box
       sx={{
@@ -10,8 +11,9 @@ function AuthLayout() {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'center',
-        backgroundColor: '#f8fafc',
+        backgroundColor: theme.palette.background.default,
         py: 6,
+        transition: 'background-color 0.3s ease',
       }}
     >
       <Container maxWidth="sm">
@@ -23,24 +25,24 @@ function AuthLayout() {
             textAlign: 'center',
             mb: 4,
           }}
-        > 
+        >
           <Typography
             component="h1"
             variant="h4"
             sx={{
               fontWeight: 800,
-              color: '#0f172a',
+              color: theme.palette.text.primary,
               letterSpacing: '-0.025em',
               mt: 1,
             }}
           >
             Inventory app
           </Typography>
-          
+
           <Typography
             variant="body2"
             sx={{
-              color: '#64748b',
+              color: theme.palette.text.secondary,
               mt: 1,
             }}
           >
@@ -48,18 +50,7 @@ function AuthLayout() {
           </Typography>
         </Box>
 
-        {/* <Paper
-          elevation={0}
-          sx={{
-            p: { xs: 3, sm: 5 },
-            borderRadius: 3,
-            border: '1px solid #e2e8f0',
-            backgroundColor: '#ffffff',
-            boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05)',
-          }}
-        > */}
-          <Outlet />
-        {/* </Paper> */}
+        <Outlet />
       </Container>
     </Box>
   );

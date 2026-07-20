@@ -68,7 +68,6 @@ export default function ChangePassword() {
 
   const navigate = useNavigate();
 
-  // Initializing useForm with mode: "onBlur" for instant error feedback
   const { register, handleSubmit, formState: { errors } }= useForm({
     defaultValues: {
       Oldpassword: "",
@@ -126,7 +125,6 @@ export default function ChangePassword() {
           <Box
             component="form"
             onSubmit={handleSubmit(onSubmit)}
-            noValidate
             sx={{
               display: "flex",
               flexDirection: "column",

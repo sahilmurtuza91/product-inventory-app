@@ -116,7 +116,6 @@ export default function ResetPassword() {
                     <Box
                         component="form"
                         onSubmit={handleSubmit(onSubmit)}
-                        noValidate
                         sx={{
                             display: "flex",
                             flexDirection: "column",
