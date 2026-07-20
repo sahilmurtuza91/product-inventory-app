@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Box, Drawer, useMediaQuery, useTheme } from "@mui/material";
-import SideBar from "./Sidebar";
+import Sidebar from "./Sidebar";
 import TopBar from "./TopBar";
 import { Outlet } from "react-router-dom";
 
@@ -15,7 +15,7 @@ function MainLayout() {
 
       {!isMobile && (
         <Box sx={{ width: 250, flexShrink: 0 }}>
-          <SideBar mobileOpen={false} />
+          <Sidebar mobileOpen={false} />
         </Box>
       )}
 
@@ -33,7 +33,7 @@ function MainLayout() {
             transition: 'transform 0.45s cubic-bezier(0.4, 0, 0.2, 1) !important',
           }}
         >
-          <SideBar
+          <Sidebar
             mobileOpen={openSideBar}
             setOpenSideBar={setOpenSideBar}
             handleSidebarToggle={() => setOpenSideBar(!openSideBar)}
