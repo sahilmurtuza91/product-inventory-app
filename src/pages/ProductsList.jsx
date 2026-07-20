@@ -1,19 +1,19 @@
 import {
- MenuItem,
- Select,
- InputLabel,
- FormControl,
- Box,
- Typography,
- Button,
- CircularProgress,
- Paper,
- Pagination,
- Stack,
- Divider,
- InputAdornment,
- useTheme,
- Grid,
+  MenuItem,
+  Select,
+  InputLabel,
+  FormControl,
+  Box,
+  Typography,
+  Button,
+  CircularProgress,
+  Paper,
+  Pagination,
+  Stack,
+  Divider,
+  InputAdornment,
+  useTheme,
+  Grid,
 } from "@mui/material";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -42,15 +42,15 @@ export default function ProductList() {
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
   const [page, setPage] = useState(1);
-  
-  const [deleteTarget, setDeleteTarget] = useState(null); 
+
+  const [deleteTarget, setDeleteTarget] = useState(null);
 
   const { data: categoryData } = useGetCategoriesQuery();
 
   const { data, isLoading, isFetching } = useGetProductsQuery({
     limit: 100,
     skip: 0,
-    search: searchText, 
+    search: searchText,
     category: category,
   });
 
@@ -80,9 +80,9 @@ export default function ProductList() {
     const maxP = maxPrice !== "" ? Number(maxPrice) : Infinity;
 
     filteredProducts = products.filter(
-      (p) => p.price >= minP && 
-             p.price <= maxP && 
-             (p.rating || 0) >= minRating
+      (p) => p.price >= minP &&
+        p.price <= maxP &&
+        (p.rating || 0) >= minRating
     );
 
     if (sortBy === "priceLowHigh") {
@@ -110,7 +110,7 @@ export default function ProductList() {
 
   return (
     <Box sx={{ px: { xs: 2, sm: 3 }, pt: 4, pb: 4, display: "flex", flexDirection: "column", gap: "25px" }}>
-      
+
       <DialogBox
         open={Boolean(deleteTarget)}
         title="Delete Product Stock?"
@@ -119,37 +119,37 @@ export default function ProductList() {
         onCancel={() => setDeleteTarget(null)}
       />
 
-      <Box 
-        sx={{ 
-          display: "flex", 
-          justifyContent: "space-between", 
-          alignItems: "center", 
-          flexWrap: "wrap", 
-          gap: 2 
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: 2
+        }}
+      >
+        <Typography
+          variant="h5"
+          sx={{
+            fontWeight: 900,
+            fontSize: { xs: "18px", sm: "20px" },
+            color: theme.palette.text.primary
           }}
         >
-        <Typography
-           variant="h5" 
-           sx={{ 
-            fontWeight: 900, 
-            fontSize: { xs: "18px", sm: "20px" }, 
-            color: theme.palette.text.primary 
-            }}
-          >
           Products Inventory Grid
         </Typography>
-        <Button 
-          variant="contained" 
-          startIcon={<AddIcon />} 
+        <Button
+          variant="contained"
+          startIcon={<AddIcon />}
           onClick={() => navigate("/product-management")}
-          sx={{ 
-            backgroundColor: "#6366f1", 
-            textTransform: "none", 
-            fontWeight: "bold", 
-            borderRadius: "8px", 
+          sx={{
+            backgroundColor: "#6366f1",
+            textTransform: "none",
+            fontWeight: "bold",
+            borderRadius: "8px",
             px: 3,
             width: { xs: "100%", sm: "auto" },
-            "&:hover": { backgroundColor: "#4f46e5" } 
+            "&:hover": { backgroundColor: "#4f46e5" }
           }}
         >
           Add Product
@@ -186,7 +186,7 @@ export default function ProductList() {
               value={searchText}
               onChange={(e) => {
                 setSearchText(e.target.value);
-                setPage(1); 
+                setPage(1);
               }}
               slotProps={{
                 input: {
@@ -202,7 +202,7 @@ export default function ProductList() {
 
           <Box>
             <FormControl fullWidth size="small">
-              <InputLabel 
+              <InputLabel
                 id="category-label"
                 sx={{ color: theme.palette.text.secondary, "&.Mui-focused": { color: "#6366f1" } }}
               >
@@ -217,8 +217,8 @@ export default function ProductList() {
                   setCategory(e.target.value);
                   setPage(1);
                 }}
-                sx={{ 
-                  backgroundColor: isDark ? "#1e293b" : "#ffffff", 
+                sx={{
+                  backgroundColor: isDark ? "#1e293b" : "#ffffff",
                   borderRadius: "8px",
                   color: theme.palette.text.primary,
                   "& fieldset": { borderColor: isDark ? "#334155" : "#cbd5e1" },
@@ -228,11 +228,11 @@ export default function ProductList() {
               >
                 <MenuItem value=""><em>All Categories</em></MenuItem>
                 {categoryData?.map((categoryItem) => (
-                  <MenuItem 
-                    key={categoryItem.slug || categoryItem} 
-                    value={categoryItem.slug || categoryItem} 
+                  <MenuItem
+                    key={categoryItem.slug || categoryItem}
+                    value={categoryItem.slug || categoryItem}
                     sx={{ textTransform: "capitalize" }}
-                    >
+                  >
                     {categoryItem.name || categoryItem}
                   </MenuItem>
                 ))}
@@ -242,20 +242,20 @@ export default function ProductList() {
 
           <Box>
             <FormControl fullWidth size="small">
-              <InputLabel 
+              <InputLabel
                 id="sort-label"
                 sx={{ color: theme.palette.text.secondary, "&.Mui-focused": { color: "#6366f1" } }}
               >
                 Sort By
               </InputLabel>
-              <Select 
-                labelId="sort-label" 
-                value={sortBy} 
-                label="Sort By" 
+              <Select
+                labelId="sort-label"
+                value={sortBy}
+                label="Sort By"
                 MenuProps={menuProps}
                 onChange={(e) => setSortBy(e.target.value)}
-                sx={{ 
-                  backgroundColor: isDark ? "#1e293b" : "#ffffff", 
+                sx={{
+                  backgroundColor: isDark ? "#1e293b" : "#ffffff",
                   borderRadius: "8px",
                   color: theme.palette.text.primary,
                   "& fieldset": { borderColor: isDark ? "#334155" : "#cbd5e1" },
@@ -273,7 +273,7 @@ export default function ProductList() {
 
           <Box>
             <FormControl fullWidth size="small">
-              <InputLabel 
+              <InputLabel
                 id="rating-label"
                 sx={{ color: theme.palette.text.secondary, "&.Mui-focused": { color: "#6366f1" } }}
               >
@@ -288,8 +288,8 @@ export default function ProductList() {
                   setMinRating(e.target.value);
                   setPage(1);
                 }}
-                sx={{ 
-                  backgroundColor: isDark ? "#1e293b" : "#ffffff", 
+                sx={{
+                  backgroundColor: isDark ? "#1e293b" : "#ffffff",
                   borderRadius: "8px",
                   color: theme.palette.text.primary,
                   "& fieldset": { borderColor: isDark ? "#334155" : "#cbd5e1" },
@@ -359,14 +359,14 @@ export default function ProductList() {
             </Typography>
           </Box>
         ) : paginatedProducts.length === 0 ? (
-          <Paper 
-            sx={{ 
-              p: 5, 
-              textAlign: "center", 
-              borderRadius: "12px", 
-              border: isDark ? "1px dashed #475569" : "1px dashed #cbd5e1", 
+          <Paper
+            sx={{
+              p: 5,
+              textAlign: "center",
+              borderRadius: "12px",
+              border: isDark ? "1px dashed #475569" : "1px dashed #cbd5e1",
               backgroundColor: isDark ? "#1e293b" : "#ffffff",
-              boxShadow: "none" 
+              boxShadow: "none"
             }}
           >
             <Typography sx={{ color: theme.palette.text.secondary, fontWeight: "600" }}>
@@ -374,12 +374,12 @@ export default function ProductList() {
             </Typography>
           </Paper>
         ) : (
-          <>
+          <Box>
             <Grid container spacing={3}>
               {paginatedProducts.map((product) => (
                 <Grid item xs={12} sm={6} md={4} lg={3} key={product.id}>
-                  <ProductCard 
-                    product={product} 
+                  <ProductCard
+                    product={product}
                     onDeleteClick={handleDeleteClick}
                     isDeleting={isDeleting}
                   />
@@ -388,16 +388,30 @@ export default function ProductList() {
             </Grid>
 
             {totalPages > 1 && (
-              <Stack spacing={2} sx={{ mt: 6, alignItems: "center" }}>
+              <Stack spacing={2} sx={{ mt: 6, alignItems: "center", width: "100%" }}>
                 <Pagination
                   page={page}
                   count={totalPages}
                   onChange={(event, value) => setPage(value)}
+                  siblingCount={0}
+                  boundaryCount={1}
+                  size="medium"
                   sx={{
+                    width: "100%",
+                    display: "flex",
+                    justifyContent: "center",
+                    "& .MuiPagination-ul": {
+                      flexWrap: "wrap",
+                      justifyContent: "center",
+                      gap: { xs: "2px", sm: "4px" }
+                    },
                     "& .MuiPaginationItem-root": {
                       fontWeight: "bold",
                       borderRadius: "8px",
                       color: theme.palette.text.primary,
+                      minWidth: { xs: "28px", sm: "32px" },
+                      height: { xs: "28px", sm: "32px" },
+                      fontSize: { xs: "0.75rem", sm: "0.875rem" },
                     },
                     "& .Mui-selected": {
                       backgroundColor: "#6366f1 !important",
@@ -407,7 +421,7 @@ export default function ProductList() {
                 />
               </Stack>
             )}
-          </>
+          </Box>
         )}
       </Box>
     </Box>
