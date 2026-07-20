@@ -5,16 +5,16 @@ export const orderApi = createApi({
   baseQuery: fetchBaseQuery({ baseUrl: "https://dummyjson.com/carts" }),
   endpoints: (builder) => ({
     getOrders: builder.query({
-        query: (params)=>{
-            const limit = params?.limit || 10;
-            const skip = params?.skip || 0;
-            return `?limit=${limit}&skip=${skip}`;
-        }
+      query: (params) => {
+        const limit = params?.limit || 10;
+        const skip = params?.skip || 0;
+        return `?limit=${limit}&skip=${skip}`;
+      },
     }),
 
     getOrderById: builder.query({
-        query: (id) => `/${id}`,
-    })
+      query: (id) => `/${id}`,
+    }),
   }),
 });
 
